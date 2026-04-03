@@ -1,16 +1,56 @@
-# React + Vite
+# YT Sorter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live Application:** [https://yt-sorter.vercel.app](https://yt-sorter.vercel.app)
 
-Currently, two official plugins are available:
+Organize your YouTube Music and Standard YouTube libraries effortlessly. YT Sorter is a client-side React application that securely connects to your YouTube account, automatically fetches your playlists, and sorts their contents into perfect alphabetical order (A-Z).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Google OAuth Integration**: Secure, single-click sign-in to grant access to your YouTube playlists. Sessions are persisted securely via cookies for 7 days.
+- **Playlist Management**: Automatically fetches all your playlists into a clean, modern grid UI.
+- **Automated Sorting**: Completely automates the reordering process for large playlists (alphabetically A-Z), utilizing the YouTube Data API.
+- **Progress Tracking**: Real-time progress updates are shown as songs are fetched and sequentially reordered.
+- **Cancellable Operations**: Built-in process control allows operations to be aborted safely mid-execution.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Framework**: React 19 + Vite
+- **Styling**: Tailwind CSS v4, Lucide React icons
+- **Authentication**: `@react-oauth/google`
+- **Data & APIs**: YouTube Data API v3 (fetching and modifying tracks), Axios
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local Setup
+
+1. **Clone the repository:**
+
+    ```bash
+    git clone https://github.com/your-username/yt-sorter.git
+    cd yt-sorter
+    ```
+
+2. **Install dependencies:**
+
+    ```bash
+    npm install
+    ```
+
+3. **Configure Environment Variables:**
+   Create a `.env` file in the root directory. You will need to obtain a Google Client ID from the [Google Cloud Console](https://console.cloud.google.com/) configured for Web applications.
+
+    ```env
+    VITE_GOOGLE_CLIENT_ID="your_google_client_id_here"
+    ```
+
+    > **Note:** Make sure the YouTube Data API v3 is enabled on your Google Cloud Console project.
+
+4. **Start the development server:**
+
+    ```bash
+    npm run dev
+    ```
+
+5. Open your browser and navigate to the local URL provided by Vite (e.g., `http://localhost:5173`).
+
+## License
+
+MIT License

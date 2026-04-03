@@ -14,6 +14,38 @@ export const fetchPlaylistDetails = async (playlistId, accessToken, signal) => {
 	return response.data;
 };
 
+export const fetchMyPlaylists = async (accessToken, signal) => {
+	let playlists = [];
+	let nextPageToken = null;
+
+	do {
+		if (signal?.aborted) throw new Error("Aborted");
+
+		const response = await axios.get(`${BASE_URL}/playlists`, {
+			headers: { Authorization: `Bearer ${accessToken}` },
+			params: {
+				part: "snippet,contentDetails",
+				mine: true,
+				maxResults: 50,
+				pageToken: nextPageToken,
+			},
+			signal,
+		});
+
+		const newPlaylists = response.data.items.map((item) => ({
+			id: item.id,
+			title: item.snippet.title,
+			thumbnail: item.snippet.thumbnails?.medium?.url || item.snippet.thumbnails?.default?.url || "",
+			itemCount: item.contentDetails?.itemCount,
+		}));
+
+		playlists = [...playlists, ...newPlaylists];
+		nextPageToken = response.data.nextPageToken;
+	} while (nextPageToken);
+
+	return playlists;
+};
+
 export const fetchAllPlaylistItems = async (
 	playlistId,
 	accessToken,
